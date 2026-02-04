@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { MagnifyingGlassIcon, ShareIcon, ArrowLeftIcon } from "@heroicons/react/24/outline";
+import { ArrowLeftIcon, MagnifyingGlassIcon, ShareIcon } from "@heroicons/react/24/outline";
 import { useMiniapp } from "~~/components/MiniappProvider";
 
 interface UserData {
@@ -17,7 +17,7 @@ export default function Home() {
   const [userData, setUserData] = useState<UserData | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const { composeCast, isMiniApp } = useMiniapp();
+  const { composeCast } = useMiniapp();
 
   const getScoreColor = (score: number) => {
     if (score >= 0.8) return "text-success";
@@ -85,10 +85,7 @@ export default function Home() {
         {/* Result View */}
         <div className="flex-1 flex flex-col items-center justify-center px-6 py-8">
           {/* Back Button */}
-          <button
-            onClick={() => setUserData(null)}
-            className="absolute top-4 left-4 btn btn-ghost btn-circle"
-          >
+          <button onClick={() => setUserData(null)} className="absolute top-4 left-4 btn btn-ghost btn-circle">
             <ArrowLeftIcon className="h-6 w-6" />
           </button>
 
@@ -171,11 +168,7 @@ export default function Home() {
                 onKeyPress={handleKeyPress}
                 disabled={loading}
               />
-              <button
-                onClick={handleSearch}
-                disabled={loading || !input.trim()}
-                className="btn btn-primary join-item"
-              >
+              <button onClick={handleSearch} disabled={loading || !input.trim()} className="btn btn-primary join-item">
                 {loading ? (
                   <span className="loading loading-spinner loading-sm" />
                 ) : (

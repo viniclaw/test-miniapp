@@ -9,7 +9,7 @@ function withValidProperties(properties: Record<string, undefined | string | str
   );
 }
 
-function convertToJsonArraySafe(input: string): array {
+function convertToJsonArraySafe(input: string): string[] {
   // Split, trim each element, and filter out empty strings
   const array = input
     .split(",")

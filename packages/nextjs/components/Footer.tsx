@@ -15,7 +15,7 @@ export const Footer = () => {
           href="https://farcaster.xyz/viniapp"
           onClick={e => {
             e.preventDefault();
-            openProfile?.(1550157);
+            openProfile?.({ fid: 1550157 });
           }}
           className="link"
         >

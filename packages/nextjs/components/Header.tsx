@@ -5,16 +5,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { hardhat } from "viem/chains";
 import { Bars3Icon } from "@heroicons/react/24/outline";
-import { FaucetButton, RainbowKitCustomConnectButton } from "~~/components/scaffold-eth";
 import { useMiniapp } from "~~/components/MiniappProvider";
+import { FaucetButton, RainbowKitCustomConnectButton } from "~~/components/scaffold-eth";
 import { useOutsideClick, useTargetNetwork } from "~~/hooks/scaffold-eth";
 
 export const HeaderMenuLinks = () => {
   const pathname = usePathname();
 
-  const menuLinks = [
-    { label: "Home", href: "/" },
-  ];
+  const menuLinks = [{ label: "Home", href: "/" }];
 
   return (
     <>
@@ -45,14 +43,14 @@ export const Header = () => {
   const { targetNetwork } = useTargetNetwork();
   const isLocalNetwork = targetNetwork.id === hardhat.id;
   const { isMiniApp } = useMiniapp();
-
-  // Hide header in miniapp context
-  if (isMiniApp) return null;
-
   const burgerMenuRef = useRef<HTMLDetailsElement>(null);
+
   useOutsideClick(burgerMenuRef, () => {
     burgerMenuRef?.current?.removeAttribute("open");
   });
+
+  // Hide header in miniapp context
+  if (isMiniApp) return null;
 
   return (
     <div className="sticky lg:static top-0 navbar bg-base-100 min-h-0 shrink-0 justify-between z-20 shadow-md shadow-secondary px-0 sm:px-2">
